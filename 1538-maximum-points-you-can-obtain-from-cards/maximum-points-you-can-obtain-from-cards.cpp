@@ -8,7 +8,9 @@ public:
         // rem window
         int n=cardPoints.size();
         for(int i=0;i<k;i++){
+            // remove card frpm begining in reveres eordere
             sum-=cardPoints[k-i-1];
+            //nadd card from end in reverese ordre
             sum+=cardPoints[n-i-1];
             maxSum=max(sum,maxSum);
         }
