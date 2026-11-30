@@ -77,6 +77,9 @@ public:
             }
             else c--;
             mp[elementToRemove]++;
+            // isko uncomment bhi kar sakte hain
+            // its correct
+            // but yeh balancing ke baad bhi karna hoga
             // while(!smallerElements.empty() and mp[smallerElements.top()]>0){
             //     mp[smallerElements.top()]--;
             //     smallerElements.pop();
@@ -100,6 +103,10 @@ public:
                 largerElements.pop();
                 c-=2;
             }
+            // iske baad bhi removal karna padega kyuki 
+            // agar remove hone vala element agar heap mein hi pada raha 
+            // or balancing ke baad upar aa gya 
+            // to median calculation galat karva dega 
             while(!smallerElements.empty() and mp[smallerElements.top()]>0){
                 mp[smallerElements.top()]--;
                 smallerElements.pop();
