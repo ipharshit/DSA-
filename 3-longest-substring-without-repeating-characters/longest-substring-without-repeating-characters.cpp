@@ -1,21 +1,21 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        unordered_map<char,int>mp;
-        int low=0;
-        int high=0;
+        int i=0;
+        int j=0;
+        int arr[26]={0};
         int ans=0;
-        while(high<s.size()){
-            //hire kro
-            mp[s[high]]++;
-            while(mp.find(s[high])!=mp.end() and mp[s[high]]>1){
+        unordered_map<char,int>mp;
+        while(j<s.size()){
+            /// hire
+            mp[s[j]]++;
+            while(mp[s[j]]>1){
                 // fire
-                mp[s[low]]--;
-                low++;
+                mp[s[i]]--;
+                i++;
             }
-            // here i have all uniques
-            ans=max(high-low+1,ans);
-            high++;
+            ans=max(ans,j-i+1);
+            j++;
         }
         return ans;
     }
