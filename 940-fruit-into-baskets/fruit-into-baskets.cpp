@@ -1,22 +1,21 @@
 class Solution {
 public:
     int totalFruit(vector<int>& fruits) {
+        int maxFruits=INT_MIN;
+        int i=0;
+        int j=0;
         unordered_map<int,int>mp;
-        int low=0;
-        int high=0;
-        int ans=1;
-        while(high<fruits.size()){
-            // hire kro
-            mp[fruits[high]]++;
+        while(j<fruits.size()){
+            // hire
+            mp[fruits[j]]++;
             while(mp.size()>2){
-                // fire
-                mp[fruits[low]]--;
-                if(mp[fruits[low]]==0) mp.erase(fruits[low]);
-                low++;
+                mp[fruits[i]]--;
+                if(mp[fruits[i]]==0) mp.erase(fruits[i]);
+                i++;
             }
-            if(mp.size()<=2) ans=max(high-low+1,ans);
-            high++;
+            maxFruits=max(maxFruits,j-i+1);
+            j++;
         }
-        return ans;
+        return maxFruits==INT_MIN?0:maxFruits;
     }
 };
