@@ -13,19 +13,12 @@ public:
     int getDecimalValue(ListNode* head) {
         if(!head) return 0;
         if(!head->next) return head->val;
-        string str="";
-        auto temp=head;
+        auto temp=head->next;
+        int num=head->val;
         while(temp){
-            str+=(temp->val+'0');
+            num=(num<<1)|temp->val;
             temp=temp->next;
         }
-        int number=0;
-        int count=str.size()-1;
-        for(int i=0;i<str.size();i++){
-            int digit=str[i]-'0';
-            number+=(digit*(pow(2,count)));
-            count--;
-        }
-        return number;
+        return num;
     }
 };
