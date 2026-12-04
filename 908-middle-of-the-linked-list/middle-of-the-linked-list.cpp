@@ -8,29 +8,8 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
-// class Solution {
-// public:
-// int solve(ListNode* head){
-//     auto temp=head;
-//     int l=0;
-//     while(temp) {
-//         l++;
-//         temp=temp->next;
-//     }
-//     return l;
-// }
-//     ListNode* middleNode(ListNode* head) {
-//         int length=solve(head);
-//         auto temp=head;
-//         for(int i=1;i<=length/2;i++) temp=temp->next;
-//         return temp;
-//     }
-// };
-
-// method 2 -> slow and fast pointers
-
-class Solution{
-    public:
+class Solution {
+public:
     ListNode* middleNode(ListNode* head) {
         auto slow=head;
         auto fast=head;
