@@ -10,16 +10,18 @@
  */
 class Solution {
 public:
+ListNode* solve(ListNode* prev,ListNode* curr){
+    if(!curr) return prev;
+    auto forw=curr->next;
+    curr->next=prev;
+    prev=curr;
+    curr=forw;
+    return solve(prev,curr);
+}
     ListNode* reverseList(ListNode* head) {
         if(!head or !head->next) return head;
         auto curr=head;
         ListNode* prev=nullptr;
-        while(curr){
-            auto forw=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=forw;
-        }
-        return prev;
+        return solve(prev,curr);
     }
 };
