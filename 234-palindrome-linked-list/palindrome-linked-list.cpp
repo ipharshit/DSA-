@@ -10,31 +10,37 @@
  */
 class Solution {
 public:
+ListNode* reverseLL(ListNode* head){
+    auto curr=head;
+    ListNode* prev=nullptr;
+    while(curr){
+        auto forw=curr->next;
+        curr->next=prev;
+        prev=curr;
+        curr=forw;
+    }
+    return prev;
+}
+ListNode* getMid(ListNode* head){
+    auto slow=head;
+    auto fast=head;
+    while(fast and fast->next){
+        slow=slow->next;
+        fast=fast->next->next;
+    }
+    return slow;
+}
     bool isPalindrome(ListNode* head) {
         if(!head) return false;
         if(!head->next) return true;
-        // store the whole LL
-        ListNode* old=new ListNode(head->val);
-        auto temp=old;
-        auto t=head->next;
-        while(t){
-            temp->next=new ListNode(t->val);
-            t=t->next;
-            temp=temp->next;
-        }
-        // reverse the whole ll'
-        auto curr=head;
-        ListNode* prev=nullptr;
-        while(curr){
-            auto forw=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=forw;
-        }
-        while(prev and old){
-            if(prev->val!=old->val) return false;
-            old=old->next;
-            prev=prev->next;
+        auto mid=getMid(head);
+        auto head2=reverseLL(mid);
+        auto a=head;
+        auto b=head2;
+        while(a and b){
+            if(a->val!=b->val) return false;
+            a=a->next;
+            b=b->next;
         }
         return true;
     }
