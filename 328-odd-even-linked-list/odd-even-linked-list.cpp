@@ -30,13 +30,8 @@ public:
                 even=temp;
                 count++;
             }
-            ListNode* lastTemp=nullptr;
-            if(!temp->next){
-                lastTemp=temp;
-            }
             temp=temp->next;
-            if(lastTemp){
-                lastTemp->next=firstEven;
+            if(!temp){
                 odd->next=firstEven;
                 even->next=NULL;
             } 
