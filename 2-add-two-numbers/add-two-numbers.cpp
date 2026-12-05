@@ -15,8 +15,6 @@ public:
         if(!l1 and !l2) return l2;
         if(!l2) return l1;
         if(!l1) return l2;
-        auto h1=l1;
-        auto h2=l2;
         ListNode* newNode=new ListNode(-1);
         auto temp=newNode;
         int carry=0;
