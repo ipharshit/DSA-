@@ -13,21 +13,18 @@ public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
         if(!head) return head;
         if(!head->next) return head->next;
-        int len=0;
-        auto temp=head;
-        while(temp){
-            temp=temp->next;
-            len++;
+        auto slow=head;
+        auto fast=head;
+        for(int i=0;i<n;i++){
+            fast=fast->next;
         }
-        int nodeFromBegin=len-n;
-        if(nodeFromBegin<=0) return head->next;
-        temp=head;
-        for(int i=0;i<nodeFromBegin-1;i++){
-            temp=temp->next;
+        if(!fast) return head->next;
+        while(fast->next){
+            slow=slow->next;
+            fast=fast->next;
         }
-        auto forw=temp->next;
-        auto keep=forw->next;
-        temp->next=keep;
+        auto forw=slow->next;
+        slow->next=forw->next;
         forw->next=nullptr;
         return head;
     }
