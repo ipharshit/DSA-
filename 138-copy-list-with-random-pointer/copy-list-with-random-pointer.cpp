@@ -18,36 +18,36 @@ class Solution {
 public:
     Node* copyRandomList(Node* head) {
         if(!head) return nullptr;
-        unordered_map<Node*,Node*>mp;
         auto curr=head;
-        Node* prev=nullptr;
-        Node* newHead=nullptr;
         while(curr){
             Node* newNode=new Node(curr->val);
-            if(!newHead){
-                // this is my first node
-                newHead=newNode;
-                prev=newHead;
-            }
-            else{
-                prev->next=newNode;
-                prev=newNode;
-            }
-            mp[curr]=newNode;
-            curr=curr->next;
+            auto forw=curr->next;
+            curr->next=newNode;
+            newNode->next=forw;
+            curr=forw;
         }
+        // adjust random pointers
         curr=head;
-        auto newCurr=newHead;
+        auto newCurr=head->next;
         while(curr and newCurr){
-            if(curr->random==nullptr){
-                newCurr->random=nullptr;
-            }
+            if(curr->random==nullptr) newCurr->random=nullptr;
             else{
-                auto randomNode=curr->random;
-                auto correspondingNodeToRandom=mp[randomNode];
-                newCurr->random=correspondingNodeToRandom;
+                auto oldRandom=curr->random;
+                auto newRandom=oldRandom->next;
+                newCurr->random=newRandom;
             }
+            curr= curr->next==nullptr?nullptr:curr->next->next;
+            newCurr= newCurr->next==nullptr?nullptr:newCurr->next->next;
+        }
+        // separate old and new nodes
+        curr=head;
+        Node* newHead=nullptr;
+        newCurr=curr->next;
+        while(curr and newCurr){
+            if(!newHead) newHead=newCurr;
+            curr->next= curr->next==nullptr?nullptr:curr->next->next;
             curr=curr->next;
+            newCurr->next= newCurr->next==nullptr?nullptr:newCurr->next->next;
             newCurr=newCurr->next;
         }
         return newHead;
