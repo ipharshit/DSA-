@@ -10,6 +10,17 @@
  */
 class Solution {
 public:
+void sorT(vector<int>&arr){
+    for(int i=1;i<arr.size();i++){
+        int j=i-1;
+        int key=arr[i];
+        while(j>=0 and arr[j]>key){
+            arr[j+1]=arr[j];
+            j--;
+        }
+        arr[j+1]=key;
+    }
+}
     ListNode* sortList(ListNode* head) {
         if(!head or !head->next) return head;
         vector<int>arr;
@@ -18,7 +29,7 @@ public:
             arr.push_back(temp->val);
             temp=temp->next;
         }
-        sort(arr.begin(),arr.end());
+        sorT(arr);
         temp=head;
         int i=0;
         while(temp){
