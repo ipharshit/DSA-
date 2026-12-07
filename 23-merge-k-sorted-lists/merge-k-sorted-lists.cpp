@@ -10,27 +10,25 @@
  */
  class cmp{
     public:
-        bool operator()(ListNode* a,ListNode* b){
-            return a->val>b->val; // min heap
-        }
+    bool operator()(ListNode* a,ListNode* b){
+        return a->val>=b->val;
+    }
  };
 class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         priority_queue<ListNode*,vector<ListNode*>,cmp>pq;
-        // push all starting nodes 
         for(auto list:lists){
-           if(list) pq.push(list);
+            if(list) pq.push(list);
         }
-        // find the smallest node
-        ListNode* newNode=new ListNode(0); // node
-        auto temp=newNode; // pointer
+        auto result=new ListNode(-1);
+        auto tail=result;
         while(!pq.empty()){
             auto top=pq.top(); pq.pop();
-            temp->next=top;
-            temp=top;
-            if(top->next) pq.push(top->next); // push the neext element
+            tail->next=top;
+            tail=top;
+            if(top->next) pq.push(top->next);
         }
-        return !newNode?newNode:newNode->next;
+        return result->next;
     }
 };
