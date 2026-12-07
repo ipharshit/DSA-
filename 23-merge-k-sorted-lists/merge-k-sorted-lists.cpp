@@ -8,27 +8,34 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
- class cmp{
-    public:
-    bool operator()(ListNode* a,ListNode* b){
-        return a->val>=b->val;
-    }
- };
 class Solution {
 public:
+ ListNode* mergeTwoLists(ListNode* &list1, ListNode*  &list2) {
+        if(!list1) return list2;
+        if(!list2) return list1;
+        auto l1=list1;
+        auto l2=list2;
+            if(l1->val <=l2->val){
+                l1->next=mergeTwoLists(l1->next,l2);
+                return l1;
+            }
+            else{
+                l2->next=mergeTwoLists(l1,l2->next);
+                return l2;
+            }
+        return list1;
+    }
+
+ListNode* divide(vector<ListNode*>& lists,int s,int e){
+    if(s>=e) return lists[s];
+    int mid=s+((e-s)>>1);
+    auto l1=divide(lists,s,mid);
+    auto l2=divide(lists,mid+1,e);
+    return mergeTwoLists(l1,l2);
+}
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        priority_queue<ListNode*,vector<ListNode*>,cmp>pq;
-        for(auto list:lists){
-            if(list) pq.push(list);
-        }
-        auto result=new ListNode(-1);
-        auto tail=result;
-        while(!pq.empty()){
-            auto top=pq.top(); pq.pop();
-            tail->next=top;
-            tail=top;
-            if(top->next) pq.push(top->next);
-        }
-        return result->next;
+        if(lists.size()==0) return nullptr;
+        auto result=divide(lists,0,lists.size()-1);
+        return result;
     }
 };
