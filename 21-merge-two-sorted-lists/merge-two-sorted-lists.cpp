@@ -15,26 +15,14 @@ public:
         if(!list2) return list1;
         auto l1=list1;
         auto l2=list2;
-        auto result=new ListNode(-1);
-        auto tail=result;
-        while(l1 and l2){
             if(l1->val <=l2->val){
-                tail->next=l1;
-                tail=l1;
-                l1=l1->next;
+                l1->next=mergeTwoLists(l1->next,l2);
+                return l1;
             }
             else{
-                tail->next=l2;
-                tail=l2;
-                l2=l2->next;
+                l2->next=mergeTwoLists(l1,l2->next);
+                return l2;
             }
-        }
-        if(l1){
-            tail->next=l1;
-        }
-        if(l2){
-            tail->next=l2;
-        }
-        return result->next;
+        return list1;
     }
 };
