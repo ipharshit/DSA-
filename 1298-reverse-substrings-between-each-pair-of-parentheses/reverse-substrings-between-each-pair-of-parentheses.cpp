@@ -1,33 +1,16 @@
 class Solution {
 public:
     string reverseParentheses(string s) {
-        stack<char>st;
+        stack<int>st;
         string str="";
         for(int i=0;i<s.size();i++){
-            char ch=s[i];
-            if(ch=='('){
-                st.push(ch);
+            if(s[i]=='(') st.push(str.size());
+            else if(s[i]==')'){
+                int matchingOpen=st.top(); st.pop();
+                reverse(str.begin()+matchingOpen,str.end());
             }
-            else if(ch>='a' and ch<='z') st.push(ch);
-            else if(ch==')'){
-                // reverse the currenet substring
-                // (u(love)i) == (uevoli) == iloveu
-                string temp="";
-                while(!st.empty()){
-                    char top=st.top(); st.pop();
-                    if(top=='(') break;
-                    temp+=top;
-                }
-                for(auto t:temp){
-                    st.push(t);
-                }
-            }
+            else str+=s[i];
         }
-        while(!st.empty()){
-            char top=st.top();  st.pop();
-            str+=top;
-        }
-        reverse(str.begin(),str.end());
         return str;
     }
 };
