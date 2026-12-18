@@ -22,7 +22,6 @@ public:
                         if(open>0) open--;
                         else ans++;  // need to insert 1 ( also
                     }
-                    
                 }
                 else {
                     // sting ended without giving me the 2nd )
