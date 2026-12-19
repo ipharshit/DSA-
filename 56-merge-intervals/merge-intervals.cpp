@@ -1,29 +1,28 @@
 class Solution {
 public:
+#define intervals i
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
-        sort(intervals.begin(),intervals.end());
         vector<vector<int>>ans;
-        int start1=intervals[0][0];
-        int end1=intervals[0][1];
-        for(int i=1;i<intervals.size();i++){
-            int start2=intervals[i][0];
-            int end2=intervals[i][1];
-            // compare end1 and start2
-            if(end1>=start2){
-                // merge
-                end1=max(end1,end2);
-                // check further if further merging possible
-                continue;
-            }
+        sort(i.begin(),i.end());
+        for(int j=0;j<i.size();j++){
+            if(ans.empty()) ans.push_back(i[j]);
             else{
-                // yaha aa gaya matlab yeh 1 valid vector h
-                ans.push_back({start1,end1});
-                start1=start2;
-                end1=end2;
+                auto prev=ans.back();
+                int s1=prev[0];
+                int e1=prev[1];
+                int s2=i[j][0];
+                int e2=i[j][1];
+                if(s2<=e1){
+                  //  merge
+                    ans.pop_back();
+                    ans.push_back({s1,max(e1,e2)});
+                }
+                else{
+                    // no merge
+                    ans.push_back({s2,e2});
+                }
             }
         }
-        // push last vector
-        ans.push_back({start1,end1});
         return ans;
     }
 };
