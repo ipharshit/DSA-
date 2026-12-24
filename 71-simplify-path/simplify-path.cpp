@@ -5,23 +5,8 @@ public:
         stringstream ss(path);
         string token;
         while(getline(ss,token,'/')){
-            if(token==""){
-                //    2 consecutive //
-                continue;
-            }
-            else if(token=="."){
-                // ignore it
-                continue;
-            }
-            else if(token==".."){
-                if(st.empty()){
-                    continue;
-                }
-                else{
-                    st.pop();
-                }
-            }
-            else st.push(token);
+            if(token==".." and !st.empty()) st.pop();
+            else if(token!=".." and token!="" and token!=".") st.push(token);
         }
         vector<string>temp;
         while(!st.empty()){
