@@ -1,9 +1,11 @@
 class Solution {
 public:
     int calculate(string s) {
-        stack<string> st;
+        stack<int> st;
         long long num = 0;
         bool hasDigit=0;
+        int result=0;
+        int sign=1;
         for (int i = 0; i < s.size(); i++) {
             char ch = s[i];
             if (isdigit(ch)) {
@@ -11,77 +13,26 @@ public:
                 hasDigit=1;
             } else {
                 if(hasDigit){
-                    st.push(to_string(num)); 
+                    result+=sign*num; 
                     hasDigit=0;
                     num=0;
                 }
-                if (ch == '+') st.push("+");
-                else if(ch=='(') st.push("(");
-                else if(ch=='-' and (st.empty() or st.top()=="+" or st.top()=="-" or st.top()=="(")) st.push("$");
-                else if(ch=='-') st.push("-");
-                else if (ch == ')') {
-                    vector<string> temp;
-                    while (!st.empty() and st.top() != "(") {
-                        temp.push_back(st.top());
-                        st.pop();
-                    }
-                    st.pop();
-                    int result=0;
-                    string op;
-                    int count = 0;
-                    int neg=1;
-                    for (int i = temp.size() - 1; i >= 0; i--) {
-                        if (count == 0 and temp[i]!="$") {
-                            result = neg*(stoll(temp[i]));
-                            count++;
-                            neg=1;
-                        }
-                        else if(temp[i]=="$") neg*=-1; 
-                        else if (count == 1) {
-                            count++;
-                            op = temp[i];
-                        } 
-                        else {
-                            if (op == "+")
-                                result += neg*(stoll(temp[i]));
-                            else if (op == "-")
-                                result -= neg*(stoll(temp[i]));
-                            count=1;
-                            neg=1;
-                        }
-                    }
-                    st.push(to_string(result));
+                if(ch=='+') sign=1;
+                else if(ch=='-') sign=-1;
+                else if(ch=='('){
+                    st.push(result);
+                    result=0;
+                    st.push(sign);
+                    sign=1;
+                }
+                else if(ch==')'){
+                    result*=st.top(); st.pop();
+                    result+=st.top(); st.pop();
                 }
             }
         }
-        if(hasDigit) st.push(to_string(num));
-        vector<string> temp;
-        while (!st.empty()) {
-            temp.push_back(st.top());
-            st.pop();
-        }
-        int result=0;
-        string op;
-        int count = 0;
-        int neg=1;
-        for (int i = temp.size() - 1; i >= 0; i--) {
-            if(temp[i]=="$") neg*=-1;
-            else if (count == 1) {
-                count++;
-                op = temp[i];
-            } 
-            else if (count == 0) {
-                result = neg*(stoll(temp[i]));
-                count++;
-                neg=1;
-            } else {
-                if (op == "+")
-                    result += neg*(stoll(temp[i]));
-                else if (op == "-")
-                    result -= neg*(stoll(temp[i]));
-                count=1;
-                neg=1;
-            }
+        if(hasDigit){
+            result+=sign*num;
         }
         return result;
     }
