@@ -1,7 +1,7 @@
 class Solution {
 public:
     string countOfAtoms(string formula) {
-        stack<map<string,int>>st;
+        stack<unordered_map<string,int>>st;
         st.push({});
         string word="";
         int num=0;
@@ -58,10 +58,15 @@ public:
         if(word!=""){
             st.top()[word]+=(num==0?1:num);
         }
+        vector<string>atoms;
+        for(auto &group:st.top()){
+             atoms.push_back(group.first);
+        }
+        sort(atoms.begin(),atoms.end());
         string ans;
-        for(auto group:st.top()){
-            string atom=group.first;
-            int count=group.second;
+        for(auto group:atoms){
+            string atom=group;
+            int count=st.top()[atom];
             ans+=atom;
             if(count!=1) ans+=to_string(count);
         }
