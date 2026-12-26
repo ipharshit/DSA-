@@ -9,18 +9,15 @@ int gcd(int a,int b){
         for(int i=0;i<nums.size();i++){
             long long int LCM;
             int x=nums[i];
-            bool mergeHappened=0;
             while(!st.empty() and gcd(x,st.top())!=1){
                 int top=st.top();
                 int GCD=gcd(x,top);
                 long long int product=1LL*top*x;
                 LCM=product/GCD;
                 st.pop();
-                mergeHappened=1;
                 x=LCM;
             }
-            if(mergeHappened) st.push(LCM);
-            else st.push(nums[i]);
+            st.push(x);
         }
         vector<int>ans;
         while(!st.empty()){
