@@ -1,17 +1,16 @@
 class Solution {
 public:
     vector<int> nextGreaterElements(vector<int>& nums) {
-       vector<int>ans(nums.size());
-       stack<int>st;
-       for(int i=2*nums.size()-1;i>=0;i--){
-        while(!st.empty() and st.top()<=nums[i%nums.size()]) st.pop();
-        if(i<nums.size()){
-        if(st.empty()) ans[i]=-1;
-        else ans[i]=st.top();
+int n=nums.size();
+        stack<int>st;
+        vector<int>ans(n,-1);
+        for(int i=2*n-1;i>=0;i--){
+            while(!st.empty() and nums[i%n]>=st.top()) st.pop();
+            if(i<n){
+                if(!st.empty()) ans[i]=st.top();
+            }
+            st.push(nums[i%n]);
         }
-        // current element to push krna hi h
-        st.push(nums[i%nums.size()]);
-       } 
-       return ans;
+        return ans;
     }
 };
